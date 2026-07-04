@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Consultoria especializada em consórcio imobiliário e alavancagem patrimonial com Amanda Dalprá. Estratégias inteligentes para multiplicar seu patrimônio com segurança.">
+    <title>Amanda Dalprá | Consultoria KONQ · Consórcio & Patrimônio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&family=Montserrat:wght@200;300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        'brand-black': '#14202b',      /* KONQ deep navy — base escura */
+                        'brand-ink': '#0e1720',        /* KONQ ink — mais profundo */
+                        'brand-navy': '#14202b',
+                        'brand-gold': '#c5a059',
+                        'brand-gold-light': '#dcc48c',
+                        'brand-cream': '#f4f2ee',
+                        'brand-gray': '#5c6770',
+                        'brand-platinum': '#cdd4da',   /* metálico KONQ */
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['"Montserrat"', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Efeitos Fluidos e Animações */
+        body {
+            background-color: #f4f2ee;
+            color: #14202b;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Texto metálico KONQ (platinum) */
+        .text-metal {
+            background: linear-gradient(175deg, #ffffff 0%, #dfe4e8 40%, #aeb8c0 70%, #cfd6dc 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        /* Fios/divisores dourados refinados */
+        .rule-gold {
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(197,160,89,.9), transparent);
+        }
+
+        /* Marca d'água KONQ sutil */
+        .konq-watermark {
+            position: absolute;
+            opacity: .04;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* Navbar dinâmico: transparente sobre o hero, claro ao rolar */
+        #navbar { background: transparent; border-bottom: 1px solid transparent; }
+        #navbar a, #navbar button, #navbar span, #navbar .nav-cta {
+            transition: color .35s ease, background-color .35s ease, border-color .35s ease;
+        }
+        #navbar .brand-name, #navbar .nav-link, #navbar .menu-btn { color: #ffffff; }
+        #navbar .nav-divider { background: rgba(255,255,255,.35); }
+        #navbar .nav-link:hover { color: #c5a059; }
+        #navbar .nav-cta { color: #ffffff; border: 1px solid rgba(255,255,255,.65); }
+        #navbar .nav-cta:hover { background: #ffffff; color: #14202b; }
+
+        #navbar .logo-navy, #navbar .logo-white { display: none; }
+        @media (min-width: 640px) {
+            #navbar .logo-white { display: block; }
+            #navbar.scrolled .logo-white { display: none; }
+            #navbar.scrolled .logo-navy { display: block; }
+        }
+
+        #navbar.scrolled {
+            background: rgba(244,242,238,.92);
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom-color: rgba(20,32,43,.06);
+            box-shadow: 0 6px 24px -12px rgba(20,32,43,.30);
+        }
+        #navbar.scrolled .brand-name, #navbar.scrolled .nav-link, #navbar.scrolled .menu-btn { color: #14202b; }
+        #navbar.scrolled .nav-divider { background: rgba(20,32,43,.15); }
+        #navbar.scrolled .nav-cta { color: #14202b; border-color: #14202b; }
+        #navbar.scrolled .nav-cta:hover { background: #14202b; color: #ffffff; }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Image Parallax styling */
+        .hero-bg {
+            background-image: url('assets/amanda-hero.jpg'); /* Imagem Hero */
+            background-attachment: fixed;
+            background-position: 65% 18%; /* Foco no rosto */
+            background-repeat: no-repeat;
+            background-size: cover;
+        }
+        @media (max-width: 768px) {
+            .hero-bg { background-attachment: scroll; background-position: 62% 15%; }
+        }
+
+        .text-outline {
+            -webkit-text-stroke: 1px rgba(255, 255, 255, 0.3);
+            color: transparent;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f5f3ef;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #c5a059;
+            border-radius: 4px;
+        }
+
+        /* Marquee Animation */
+        .marquee-container {
+            overflow: hidden;
+            white-space: nowrap;
+        }
+        .marquee-content {
+            display: inline-block;
+            animation: marquee 25s linear infinite;
+        }
+        @keyframes marquee {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        
+        /* Smooth Text Rendering */
+        p {
+            text-wrap: pretty;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 py-4" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 flex justify-between items-center">
+            <a href="#" class="flex items-center gap-3 group">
+                <span class="brand-name font-serif text-2xl tracking-widest font-semibold uppercase leading-none">Amanda Dalprá</span>
+                <span class="nav-divider hidden sm:block w-px h-6"></span>
+                <img src="assets/konq-navy.png" alt="KONQ" class="logo-navy h-4 w-auto">
+                <img src="assets/konq-white.png" alt="KONQ" class="logo-white h-4 w-auto">
+            </a>
+
+            <div class="hidden md:flex space-x-8 text-sm tracking-widest uppercase font-medium">
+                <a href="#sobre" class="nav-link transition-colors">Quem Sou</a>
+                <a href="#consorcio" class="nav-link transition-colors">Soluções</a>
+                <a href="#pos-venda" class="nav-link transition-colors">Pós-venda</a>
+                <a href="#depoimentos" class="nav-link transition-colors">Depoimentos</a>
+            </div>
+
+            <div class="hidden md:block">
+                <a href="http://wa.me/5511987950039" target="_blank" class="nav-cta inline-block px-6 py-2 text-xs uppercase tracking-widest font-semibold">
+                    Fale Comigo
+                </a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-btn md:hidden text-2xl" onclick="toggleMenu()" aria-label="Abrir Menu">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+        
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-brand-cream z-40 transform translate-x-full transition-transform duration-300 flex flex-col justify-center items-center space-y-8 md:hidden">
+            <button class="absolute top-6 right-6 text-3xl" onclick="toggleMenu()">&times;</button>
+            <a href="#sobre" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-gold">Quem Sou</a>
+            <a href="#consorcio" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-gold">Soluções</a>
+            <a href="#pos-venda" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-gold">Pós-venda</a>
+            <a href="#depoimentos" onclick="toggleMenu()" class="font-serif text-3xl hover:text-brand-gold">Depoimentos</a>
+            <a href="http://wa.me/5511987950039" target="_blank" class="mt-4 px-8 py-3 bg-brand-black text-white uppercase tracking-widest text-sm">Agendar Conversa</a>
+            <img src="assets/konq-navy.png" alt="KONQ" class="h-5 w-auto opacity-60 mt-6">
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <div class="absolute inset-0 hero-bg">
+            <div class="absolute inset-0 bg-gradient-to-r from-brand-ink/85 via-brand-ink/45 to-brand-navy/30"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-ink/80 via-transparent to-brand-ink/20"></div>
+        </div>
+
+        <div class="relative z-10 text-center text-white px-4 reveal max-w-5xl mx-auto">
+            <p class="text-xs md:text-sm tracking-[0.4em] uppercase mb-6 text-brand-gold font-semibold flex items-center justify-center gap-3">
+                <span class="w-8 h-px bg-brand-gold/60"></span>
+                Consultoria KONQ
+                <span class="w-8 h-px bg-brand-gold/60"></span>
+            </p>
+
+            <h1 class="font-serif text-4xl md:text-6xl lg:text-7xl mb-6 leading-tight font-light">
+                Multiplique seu Patrimônio Imobiliário com <br>
+                <span class="italic text-metal">Estratégia e Consórcio</span>
+            </h1>
+
+            <p class="font-light text-lg md:text-xl max-w-3xl mx-auto mb-10 text-gray-200 leading-relaxed">
+                Ajudo famílias a construírem segurança financeira, liberdade e um legado sólido através de alavancagem patrimonial validada — com acompanhamento próximo antes, durante e no pós-venda.
+            </p>
+            
+            <div class="flex flex-col md:flex-row gap-4 justify-center items-center">
+                <a href="http://wa.me/5511987950039?text=Ol%C3%A1%20Amanda%2C%20gostaria%20de%20agendar%20um%20diagn%C3%B3stico%20gratuito%20do%20meu%20patrim%C3%B4nio." target="_blank" class="inline-block bg-brand-gold text-brand-black px-8 py-4 hover:bg-white hover:text-brand-black transition-all duration-300 tracking-widest text-sm uppercase font-bold shadow-lg w-full md:w-auto">
+                    Agendar Diagnóstico Gratuito
+                </a>
+                <a href="#sobre" class="inline-block border border-white text-white px-8 py-4 hover:bg-white hover:text-brand-black transition-all duration-300 tracking-widest text-sm uppercase w-full md:w-auto">
+                    Conhecer Amanda
+                </a>
+            </div>
+        </div>
+
+        <div class="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
+            <i class="fas fa-chevron-down text-white text-xl opacity-70"></i>
+        </div>
+    </header>
+
+    <!-- Scrolling Marquee (Authority & Values) -->
+    <div class="py-5 bg-brand-black text-brand-cream border-y border-brand-gold/20 overflow-hidden relative z-20">
+        <div class="marquee-container">
+            <div class="marquee-content font-serif text-xl md:text-3xl italic px-4 flex items-center gap-12 text-gray-300">
+                <span>Estratégia</span> <span>•</span> 
+                <span>Segurança</span> <span>•</span> 
+                <span>Rentabilidade</span> <span>•</span> 
+                <span>Legado Familiar</span> <span>•</span> 
+                <span>Atuação Global</span> <span>•</span>
+                <span>Estratégia</span> <span>•</span> 
+                <span>Segurança</span> <span>•</span> 
+                <span>Rentabilidade</span> <span>•</span> 
+                <span>Legado Familiar</span> <span>•</span> 
+                <span>Atuação Global</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sobre Amanda (About & Authority) -->
+    <section id="sobre" class="py-24 px-6 md:px-12 max-w-7xl mx-auto">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+            
+            <!-- Imagem de Amanda -->
+            <div class="relative reveal h-[600px] w-full bg-brand-navy overflow-hidden group shadow-2xl">
+                <img src="assets/amanda-sobre.jpg"
+                     alt="Amanda Dalprá — Consultora KONQ especialista em consórcios"
+                     class="w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-105">
+
+                <div class="absolute bottom-0 left-0 bg-brand-cream p-6 m-6 max-w-xs shadow-lg border-l-4 border-brand-gold">
+                    <p class="font-serif text-2xl italic text-brand-black leading-tight">"Não é sobre vendas. É sobre realizar sonhos."</p>
+                </div>
+            </div>
+
+            <div class="reveal pt-4">
+                <span class="text-brand-gold tracking-widest text-sm uppercase font-bold flex items-center gap-2">
+                    <span class="w-8 h-[1px] bg-brand-gold inline-block"></span>
+                    Quem Sou
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 text-brand-black leading-tight">
+                    Amanda Dalprá
+                </h2>
+                
+                <div class="space-y-6 text-brand-gray text-base leading-relaxed text-justify font-light">
+                    <p>
+                        Sou Amanda Dalprá, especialista em estruturação de patrimônio imobiliário e estratégias inteligentes de alavancagem financeira. Atuo no mercado financeiro com foco em planejamento patrimonial, consórcios e investimentos imobiliários de alta performance, ajudando pessoas e famílias a construírem patrimônio de forma estratégica, consciente e sustentável.
+                    </p>
+                    <p>
+                        Minha trajetória é marcada pela combinação entre visão analítica, disciplina e sensibilidade humana. Ao longo dos anos, desenvolvi um olhar apurado para identificar oportunidades reais de crescimento patrimonial, sempre respeitando o perfil, o momento de vida e os objetivos de cada cliente. Para mim, patrimônio não é apenas sobre números, é sobre segurança, liberdade e legado.
+                    </p>
+                    <p>
+                        Hoje atuo como consultora na <strong>KONQ</strong>, onde construí resultados expressivos e consolidei meu trabalho como planejadora de patrimônio imobiliário, assessorando clientes no Brasil e no exterior. Minha experiência inclui a estruturação de projetos que envolvem consórcios, investimentos imobiliários voltados à geração de renda, diversificação patrimonial e proteção de capital no longo prazo.
+                    </p>
+                    <p>
+                        Acredito que educação financeira, estratégia e ética caminham juntas. Por isso, meu trabalho é pautado pela transparência, pelo compromisso com resultados consistentes e pela responsabilidade de cuidar de algo que é extremamente valioso: o futuro das pessoas que confiam em mim.
+                    </p>
+                </div>
+
+                <!-- Authority Stats -->
+                <div class="grid grid-cols-2 md:grid-cols-3 gap-8 border-t border-brand-black/10 pt-8 mt-10">
+                    <div>
+                        <h3 class="font-serif text-4xl text-brand-black">+10</h3>
+                        <p class="text-xs uppercase tracking-widest text-brand-gold mt-2 font-bold">Anos de Resultados</p>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-4xl text-brand-black">42</h3>
+                        <p class="text-xs uppercase tracking-widest text-brand-gold mt-2 font-bold">Países Atendidos</p>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-4xl text-brand-black">Inúmeros</h3>
+                        <p class="text-xs uppercase tracking-widest text-brand-gold mt-2 font-bold">Sonhos Realizados</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O Consórcio (Services & Education) -->
+    <section id="consorcio" class="relative bg-brand-black text-brand-cream py-24 overflow-hidden">
+        <img src="assets/konq-white.png" alt="" class="konq-watermark w-[70%] top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 max-w-none">
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="text-brand-gold tracking-[0.3em] text-xs uppercase font-bold">Como Funciona</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-3 mb-4 font-light">Estratégias para seu <span class="text-metal">Futuro</span></h2>
+                <p class="text-gray-400 max-w-2xl mx-auto font-light">Uma ferramenta poderosa para quem planeja. Unimos segurança jurídica à inteligência financeira.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Card 1 -->
+                <div class="group reveal p-8 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 hover:-translate-y-2 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:shadow-[0_20px_50px_-20px_rgba(197,160,89,0.35)] flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-piggy-bank"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Poupança Inteligente</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Imagine guardar dinheiro em grupo. Ao invés de esperar anos sozinho, o grupo disponibiliza o valor total mensalmente para os membros comprarem seus bens. É compra planejada, sem os juros compostos do financiamento.
+                    </p>
+                </div>
+
+                <!-- Card 2 -->
+                <div class="group reveal p-8 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 hover:-translate-y-2 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:shadow-[0_20px_50px_-20px_rgba(197,160,89,0.35)] flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-tachometer-alt"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Acelere com Lances</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Não quer esperar o sorteio? Você pode "furar a fila" ofertando um lance, que funciona como um leilão. Minha consultoria calcula o valor ideal para aumentar suas chances de contemplação rápida.
+                    </p>
+                </div>
+
+                <!-- Card 3 -->
+                <div class="group reveal p-8 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 hover:-translate-y-2 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:shadow-[0_20px_50px_-20px_rgba(197,160,89,0.35)] flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-chart-line"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Dinheiro Trabalhando</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Use o consórcio para investir: pague parcelas pequenas, seja contemplado, compre um imóvel e use o aluguel para pagar o restante. No final, você tem um patrimônio quitado que "se pagou sozinho".
+                    </p>
+                </div>
+
+                <!-- Card 4 -->
+                <div class="group reveal p-8 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 hover:-translate-y-2 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:shadow-[0_20px_50px_-20px_rgba(197,160,89,0.35)] flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-balance-scale"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Garantia de Lei</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow">
+                        Sua segurança é total. O sistema é fiscalizado pelo Banco Central e regido pela <strong>Lei do Consórcio (11.795)</strong>. Isso garante que seu dinheiro está protegido e a entrega do bem é um direito assegurado.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Strategic CTA -->
+            <div class="mt-16 text-center reveal">
+                <a href="http://wa.me/5511987950039?text=Quero%20simular%20meu%20cen%C3%A1rio%20de%20investimento" target="_blank" class="inline-block bg-transparent border border-brand-gold text-brand-gold hover:bg-brand-gold hover:text-brand-black px-10 py-3 uppercase tracking-widest font-bold transition-all duration-300">
+                    Descubra sua Estratégia Ideal
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Diferencial Section -->
+    <section id="diferencial" class="py-24 px-6 bg-brand-cream relative overflow-hidden">
+        <!-- Elemento decorativo -->
+        <div class="absolute top-0 right-0 w-96 h-96 bg-brand-gold/5 rounded-full blur-3xl translate-x-1/2 -translate-y-1/2"></div>
+
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div class="reveal order-2 lg:order-1">
+                <span class="text-brand-gold tracking-widest text-sm uppercase font-bold">Por que escolher Amanda?</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-8 text-brand-black">Uma Relação de Confiança</h2>
+                
+                <div class="space-y-10">
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-brand-black text-brand-gold rounded-full text-xl font-serif">1</div>
+                        <div class="ml-6">
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-black">Conexão Real</h4>
+                            <p class="text-brand-gray text-sm leading-relaxed">Antes de falar de negócios, quero ouvir sua história. Entender suas dores, seus desejos e o que é importante para sua família é o primeiro passo para construirmos algo valioso juntos.</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-brand-black text-brand-gold rounded-full text-xl font-serif">2</div>
+                        <div class="ml-6">
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-black">Cuidado Contínuo</h4>
+                            <p class="text-brand-gray text-sm leading-relaxed">Nossa parceria não termina na assinatura. Estarei ao seu lado em cada etapa, vibrando com cada pequena vitória e cuidando de toda a burocracia até a chave estar na sua mão.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0 w-12 h-12 flex items-center justify-center bg-brand-black text-brand-gold rounded-full text-xl font-serif">3</div>
+                        <div class="ml-6">
+                            <h4 class="font-serif text-xl font-bold mb-2 text-brand-black">Verdade e Clareza</h4>
+                            <p class="text-brand-gray text-sm leading-relaxed">Um relacionamento duradouro se baseia na honestidade. Oriento com transparência total, olho no olho, para que você durma tranquilo sabendo que fez a melhor escolha.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Imagem Estilo Editorial -->
+            <div class="reveal order-1 lg:order-2 relative h-[500px] lg:h-[700px]">
+                <div class="absolute inset-4 border border-brand-gold/40 z-0"></div>
+                <img src="assets/amanda-editorial.jpg"
+                     alt="Consultoria Executiva Amanda Dalprá — KONQ"
+                     class="absolute inset-0 w-full h-full object-cover object-top z-10 hover:scale-[1.01] transition-transform duration-700 shadow-2xl">
+            </div>
+        </div>
+    </section>
+
+    <!-- Pós-venda & Indicação (Prioridade) -->
+    <section id="pos-venda" class="relative bg-brand-ink text-brand-cream py-24 overflow-hidden">
+        <img src="assets/konq-white.png" alt="" class="konq-watermark w-[55%] top-8 right-0 max-w-none">
+        <div class="relative max-w-7xl mx-auto px-6">
+            <div class="text-center mb-16 reveal max-w-3xl mx-auto">
+                <span class="text-brand-gold tracking-[0.3em] text-xs uppercase font-bold flex items-center justify-center gap-3">
+                    <span class="w-8 h-px bg-brand-gold/60"></span> Atendimento Prioritário <span class="w-8 h-px bg-brand-gold/60"></span>
+                </span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-4 mb-5 font-light">Pós-venda de Consórcio <span class="italic text-metal">&amp; Indicação</span></h2>
+                <p class="text-gray-400 font-light leading-relaxed">
+                    O relacionamento não termina na contratação. Cuido de cada cliente no pós-venda — acompanhando parcelas, lances e contemplação — e retribuo a confiança de quem indica pessoas para o meu trabalho.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
+                <!-- Pós-venda -->
+                <div class="reveal group p-10 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:-translate-y-2 flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-headset"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Pós-venda de Consórcio</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow mb-8">
+                        Já é cliente? Conte comigo em cada etapa: dúvidas sobre parcelas, estratégia de lances, momento ideal para ser contemplado e toda a burocracia até a chave na mão. Suporte próximo e humano, do início ao fim.
+                    </p>
+                    <a href="http://wa.me/5511987950039?text=Ol%C3%A1%20Amanda%2C%20sou%20cliente%20e%20preciso%20de%20suporte%20no%20p%C3%B3s-venda%20do%20meu%20cons%C3%B3rcio." target="_blank" class="inline-flex items-center gap-3 text-brand-gold hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">
+                        <i class="fab fa-whatsapp text-lg"></i> Falar sobre meu consórcio
+                    </a>
+                </div>
+
+                <!-- Indicação -->
+                <div class="reveal group p-10 border border-white/10 hover:border-brand-gold/70 transition-all duration-500 bg-gradient-to-b from-white/[0.07] to-white/[0.02] hover:-translate-y-2 flex flex-col">
+                    <div class="text-brand-gold text-3xl mb-6"><i class="fas fa-user-plus"></i></div>
+                    <h3 class="font-serif text-2xl mb-4">Indicação</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed flex-grow mb-8">
+                        Conhece alguém que sonha em conquistar um imóvel ou multiplicar o patrimônio? Indique com segurança. Cuido da pessoa indicada com o mesmo carinho e transparência — e valorizo a sua confiança.
+                    </p>
+                    <a href="http://wa.me/5511987950039?text=Ol%C3%A1%20Amanda%2C%20gostaria%20de%20indicar%20uma%20pessoa%20para%20a%20sua%20consultoria." target="_blank" class="inline-flex items-center gap-3 text-brand-gold hover:text-white transition-colors uppercase tracking-widest text-xs font-bold">
+                        <i class="fab fa-whatsapp text-lg"></i> Quero indicar alguém
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Depoimentos (Avaliações) -->
+    <section id="depoimentos" class="py-24 bg-white border-t border-brand-black/5">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <div class="reveal mb-12">
+                <span class="text-brand-gold tracking-widest text-sm uppercase font-bold">Reconhecimento</span>
+                <h2 class="font-serif text-4xl md:text-5xl mt-2 text-brand-black mb-4">O Carinho de Quem Confia</h2>
+                <div class="flex justify-center gap-1 text-brand-gold text-sm mb-4">
+                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                </div>
+            </div>
+
+            <!-- Grid Depoimentos -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-2xl mx-auto">
+                <!-- Avaliação 3 -->
+                <div class="reveal group cursor-pointer" onclick="openModal('https://i.ibb.co/rR3sbSgT/print-silvia.jpg')">
+                    <div class="relative overflow-hidden bg-f5f3ef p-4 shadow-md hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-2 h-full border border-gray-100">
+                        <div class="aspect-[9/16] overflow-hidden border border-brand-gray/10 bg-gray-50">
+                            <img src="https://i.ibb.co/rR3sbSgT/print-silvia.jpg" alt="Depoimento Silvia" class="object-cover object-top w-full h-full opacity-90 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <p class="mt-4 text-[10px] text-brand-gray tracking-widest uppercase flex items-center justify-center gap-2 font-semibold">
+                            <i class="fas fa-plus"></i> Ver Detalhes
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Avaliação 4 -->
+                <div class="reveal group cursor-pointer" onclick="openModal('https://i.ibb.co/XfZyjqnR/hichen.jpg')">
+                    <div class="relative overflow-hidden bg-f5f3ef p-4 shadow-md hover:shadow-xl transition-all duration-300 transform group-hover:-translate-y-2 h-full border border-gray-100">
+                        <div class="aspect-[9/16] overflow-hidden border border-brand-gray/10 bg-gray-50">
+                            <img src="https://i.ibb.co/XfZyjqnR/hichen.jpg" alt="Depoimento Hichen" class="object-cover object-top w-full h-full opacity-90 group-hover:opacity-100 transition-opacity">
+                        </div>
+                        <p class="mt-4 text-[10px] text-brand-gray tracking-widest uppercase flex items-center justify-center gap-2 font-semibold">
+                            <i class="fas fa-plus"></i> Ver Detalhes
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Image Modal Overlay -->
+    <div id="imageModal" class="fixed inset-0 z-[60] bg-black/95 hidden flex items-center justify-center p-4 backdrop-blur-md transition-opacity duration-300 opacity-0" onclick="closeModal()">
+        <button class="absolute top-6 right-6 text-white text-4xl hover:text-brand-gold focus:outline-none transition-transform hover:rotate-90">&times;</button>
+        <img id="modalImage" src="" alt="Ampliado" class="max-w-full max-h-[90vh] rounded shadow-2xl transform scale-95 transition-transform duration-300">
+    </div>
+
+    <!-- Call to Action / Footer Fluid -->
+    <section id="contato" class="relative py-24 bg-brand-black text-white text-center overflow-hidden">
+        <div class="absolute inset-0 opacity-30">
+             <img src="assets/amanda-cta.jpg" class="w-full h-full object-cover" style="object-position: center 25%;">
+        </div>
+        <div class="absolute inset-0 bg-gradient-to-t from-brand-ink via-brand-ink/85 to-brand-ink/50"></div>
+
+        <div class="relative z-10 max-w-4xl mx-auto px-6 reveal">
+            <h2 class="font-serif text-5xl md:text-7xl mb-8 font-light">Vamos conversar sobre o seu <span class="italic text-metal">futuro</span>?</h2>
+            <p class="text-xl text-gray-300 mb-12 font-light max-w-2xl mx-auto">
+                Quero ouvir você. Clique no botão abaixo para falarmos diretamente no WhatsApp, sem compromisso, sobre seus sonhos e como podemos realizá-los juntos.
+            </p>
+            
+            <div class="pt-6 flex flex-col md:flex-row gap-6 justify-center items-center">
+                <a href="http://wa.me/5511987950039?text=Ol%C3%A1%20Amanda%2C%20quero%20construir%20um%20futuro%20s%C3%B3lido%20e%20gostaria%20de%20saber%20mais%20sobre%20sua%20consultoria." target="_blank" class="bg-brand-gold text-brand-black px-10 py-4 uppercase tracking-widest font-bold hover:bg-white transition-colors duration-300 w-full md:w-auto shadow-lg hover:shadow-gold/50">
+                    Quero um Atendimento Exclusivo
+                </a>
+                
+                <a href="http://wa.me/5511987950039?text=Ol%C3%A1%20Amanda%2C%20gostaria%20de%20indicar%20uma%20pessoa%20para%20sua%20consultoria." target="_blank" class="border border-brand-gold text-brand-gold px-10 py-4 uppercase tracking-widest font-bold hover:bg-brand-gold hover:text-brand-black transition-colors duration-300 w-full md:w-auto">
+                    Quero Indicar Alguém
+                </a>
+            </div>
+
+            <div class="mt-20 flex justify-center space-x-10 text-3xl text-gray-500">
+                <a href="https://www.instagram.com/souamandadalpra/" target="_blank" class="hover:text-brand-gold hover:-translate-y-1 transition-all"><i class="fab fa-instagram"></i></a>
+                <a href="http://wa.me/5511987950039" target="_blank" class="hover:text-brand-gold hover:-translate-y-1 transition-all"><i class="fab fa-whatsapp"></i></a>
+                <a href="https://www.linkedin.com/in/amanda-dalpr%C3%A1-280678a9/" target="_blank" class="hover:text-brand-gold hover:-translate-y-1 transition-all"><i class="fab fa-linkedin"></i></a>
+            </div>
+            
+            <div class="mt-16 pt-10 border-t border-white/10 flex flex-col items-center gap-5">
+                <div class="flex items-center gap-3 text-gray-400">
+                    <span class="text-[10px] uppercase tracking-[0.3em]">Consultoria</span>
+                    <img src="assets/konq-white.png" alt="KONQ" class="h-5 w-auto opacity-90">
+                </div>
+                <div class="text-xs text-gray-600 uppercase tracking-widest leading-loose">
+                    <p>© 2026 Amanda Dalprá · KONQ. Todos os direitos reservados.</p>
+                    <p class="opacity-50 mt-2">Feito com excelência por Sylen AI</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Modal Logic
+        function openModal(imageSrc) {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+            
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before opacity transition
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalImg.classList.remove('scale-95');
+                modalImg.classList.add('scale-100');
+            }, 10);
+            
+            modalImg.src = imageSrc;
+            document.body.style.overflow = 'hidden'; // Prevent scrolling
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('imageModal');
+            const modalImg = document.getElementById('modalImage');
+
+            modal.classList.add('opacity-0');
+            modalImg.classList.remove('scale-100');
+            modalImg.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                modalImg.src = '';
+                document.body.style.overflow = 'auto'; // Restore scrolling
+            }, 300);
+        }
+
+        // Close on Escape key
+        document.addEventListener('keydown', function(event) {
+            if (event.key === "Escape") {
+                closeModal();
+            }
+        });
+
+        // Scroll Reveal Animation
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                var elementVisible = 150;
+                if (elementTop < windowHeight - elementVisible) {
+                    reveals[i].classList.add("active");
+                }
+            }
+        }
+        window.addEventListener("scroll", reveal);
+        // Trigger once on load
+        reveal();
+
+        // Mobile Menu Toggle
+        function toggleMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.querySelector('.fa-bars');
+            
+            if (menu.classList.contains('translate-x-full')) {
+                menu.classList.remove('translate-x-full');
+            } else {
+                menu.classList.add('translate-x-full');
+            }
+        }
+
+        // Navbar dinâmico: transparente sobre o hero, claro ao rolar para a parte clara
+        (function() {
+            const navbar = document.getElementById('navbar');
+            const heroHeader = document.querySelector('header');
+            if (!navbar || !heroHeader) return;
+            const navObserver = new IntersectionObserver(function(entries) {
+                navbar.classList.toggle('scrolled', !entries[0].isIntersecting);
+            }, { rootMargin: '-72px 0px 0px 0px', threshold: 0 });
+            navObserver.observe(heroHeader);
+        })();
+    </script>
+</body>
+</html>
